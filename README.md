@@ -16,19 +16,6 @@ client over HTTP) can connect, discover the tools, and call them.
 
 ---
 
-## Documentation as a Contract
-
-The worst defect was not in the code; it was a README claiming a security
-payload (`MCP_SECURITY_VIOLATION`) that existed nowhere in the codebase, while
-the real behavior was arguably better than the invented one. That is the
-lesson that generalized: documentation is part of the system contract, and an
-unbacked claim is a defect even when the code underneath is sound. Every
-security claim in this README now names the file that enforces it and the test
-that fails if it stops being true. See [HARDENING.md](HARDENING.md) for what
-was fixed.
-
----
-
 ## Architecture
 
 This project implements a modular, layered architecture supporting both official MCP transports (`Stdio` for local desktop clients and `Streamable HTTP` for remote clients and cloud deployments):
@@ -177,9 +164,9 @@ detects this (piped stdin, `STDIO` unset), which the client surfaces in its logs
 
 `READ_ONLY: "false"` is a deliberate opt-in for **local stdio use**, where the only
 client is your own agent and the database is a local file. Never set it on the hosted
-HTTP deployment: that endpoint is unauthenticated and accepts all origins, so write
-access there is write access for anyone who finds the URL. Omit it entirely to run the
-local client read-only too.
+HTTP deployment: that endpoint is unauthenticated, so write access there is write
+access for anyone who finds the URL. Omit it entirely to run the local client
+read-only too.
 
 In stdio mode the process does **not** bind a TCP port. HTTP remains the default, so
 the deployed service needs no configuration.
